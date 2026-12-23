@@ -39,7 +39,7 @@ const TRACKED_SECTIONS = [
 ] as const;
 
 export function PortfolioPage() {
-  const { data, apiConnected } = usePortfolio();
+  const { data } = usePortfolio();
   const prefersReduced = useReducedMotion();
   const isMobile = useIsMobile(768);
 
@@ -174,11 +174,7 @@ export function PortfolioPage() {
       />
       <AchievementsSection achievements={data.achievements} />
       <EducationSection education={data.education} />
-      <ContactSection
-        profile={data.profile}
-        apiConnected={apiConnected}
-        onNotify={notify}
-      />
+      <ContactSection profile={data.profile} onNotify={notify} />
       <Footer profile={data.profile} />
     </div>
   );

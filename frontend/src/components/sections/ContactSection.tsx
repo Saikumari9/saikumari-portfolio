@@ -1,81 +1,40 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Send } from 'lucide-react';
-import { ApiError, api } from '../../services/api';
+import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PortfolioProfile } from '../../types/portfolio';
 import { SectionHeader } from '../common/SectionHeader';
 import { ToastMessage } from '../common/Toast';
 
 interface ContactSectionProps {
   profile: PortfolioProfile;
-  apiConnected: boolean;
-  onNotify: (toast: ToastMessage) => void;
+  onNotify?: (toast: ToastMessage) => void;
 }
 
-export function ContactSection({
-  profile,
-  apiConnected,
-  onNotify,
-}: ContactSectionProps) {
-  const [form, setForm] = useState({
-    full_name: '',
-    email: '',
-    subject: '',
-    message: '',
-    website: '',
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+export function ContactSection({ profile, onNotify }: ContactSectionProps) {
+  const [name, setName] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [opening, setOpening] = useState(false);
 
-  const validate = () => {
-    const next: Record<string, string> = {};
-    if (form.full_name.trim().length < 2) {
-      next.full_name = 'Please enter your full name.';
-    }
-    if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(form.email.trim())) {
-      next.email = 'Please enter a valid email address.';
-    }
-    if (form.subject.trim().length < 3) {
-      next.subject = 'Please provide a brief subject (at least 3 characters).';
-    }
-    if (form.message.trim().length < 10) {
-      next.message = 'Please enter a message of at least 10 characters.';
-    }
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    const cleanName = name.trim();
+    const cleanSubject = subject.trim() || 'Portfolio Inquiry';
+    const cleanMessage = message.trim();
 
-    setSubmitting(true);
-    try {
-      const res = await api.submitContact(form);
-      setSubmitted(true);
-      setForm({ full_name: '', email: '', subject: '', message: '', website: '' });
-      setErrors({});
-      onNotify({ type: 'success', text: res.message || 'Message sent successfully!' });
-    } catch (err) {
-      if (err instanceof ApiError && err.details) {
-        const fieldErrors: Record<string, string> = {};
-        Object.entries(err.details).forEach(([k, v]) => {
-          fieldErrors[k] = Array.isArray(v) ? v[0] : String(v);
-        });
-        setErrors(fieldErrors);
-        onNotify({ type: 'error', text: 'Please check the highlighted form fields.' });
-      } else {
-        onNotify({
-          type: 'error',
-          text:
-            err instanceof Error
-              ? err.message
-              : 'Unable to send message right now. Please reach out via email directly.',
-        });
-      }
-    } finally {
-      setSubmitting(false);
-    }
+    const bodyLines: string[] = [];
+    if (cleanMessage) bodyLines.push(cleanMessage);
+    if (cleanName) bodyLines.push(`\n— ${cleanName}`);
+
+    const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
+      cleanSubject
+    )}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+
+    setOpening(true);
+    onNotify?.({ type: 'success', text: 'Opening email client...' });
+
+    const anchor = document.createElement('a');
+    anchor.href = mailtoUrl;
+    anchor.click();
   };
 
   return (
@@ -150,128 +109,68 @@ export function ContactSection({
                 </div>
               )}
             </div>
-
-            <p className="font-mono text-[10px] text-[#A7B0C0]/70 pt-1">
-              API Status: {apiConnected ? 'Connected' : 'Backend offline'}
-            </p>
           </div>
 
           <form
             onSubmit={handleSubmit}
-            noValidate
             className="lg:col-span-7 rounded-2xl bg-[#05070D] border border-white/10 p-6 sm:p-7 space-y-4"
           >
-            {submitted && (
-              <div className="flex items-center gap-2.5 p-3.5 rounded-lg bg-[#0B1220] border border-[#55C7E8]/40 text-xs text-[#F5F7FA]">
-                <CheckCircle2 className="w-4 h-4 text-[#55C7E8] shrink-0" />
-                <span>Your message has been sent successfully. I will get back to you soon!</span>
-              </div>
-            )}
-
-            <div className="hidden" aria-hidden="true">
-              <label htmlFor="contact-website">Website</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <input
-                id="contact-website"
-                name="website"
+                id="contact-name"
+                aria-label="Your name"
                 type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={form.website}
-                onChange={(e) => setForm({ ...form, website: e.target.value })}
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (opening) setOpening(false);
+                }}
+                placeholder="Your name"
+                className="w-full px-4 py-3 rounded-xl bg-[#070B13] border border-white/15 text-sm text-[#F5F7FA] placeholder:text-[#A7B0C0]/55 focus:outline-none focus:border-[#38BDF8] transition-colors"
               />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label htmlFor="contact-name" className="block font-mono text-[10px] uppercase tracking-wider text-[#A7B0C0]">
-                  Full Name *
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  value={form.full_name}
-                  onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                  placeholder="Your name"
-                  className={`w-full px-3.5 py-2.5 rounded-lg bg-[#0B1220] border text-sm text-[#F5F7FA] placeholder:text-[#A7B0C0]/40 focus:outline-none focus:border-[#55C7E8] ${
-                    errors.full_name ? 'border-[#55C7E8]' : 'border-white/10'
-                  }`}
-                />
-                {errors.full_name && <p className="text-xs text-[#55C7E8]">{errors.full_name}</p>}
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="contact-email" className="block font-mono text-[10px] uppercase tracking-wider text-[#A7B0C0]">
-                  Email Address *
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="you@example.com"
-                  className={`w-full px-3.5 py-2.5 rounded-lg bg-[#0B1220] border text-sm text-[#F5F7FA] placeholder:text-[#A7B0C0]/40 focus:outline-none focus:border-[#55C7E8] ${
-                    errors.email ? 'border-[#55C7E8]' : 'border-white/10'
-                  }`}
-                />
-                {errors.email && <p className="text-xs text-[#55C7E8]">{errors.email}</p>}
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="contact-subject" className="block font-mono text-[10px] uppercase tracking-wider text-[#A7B0C0]">
-                Subject *
-              </label>
               <input
                 id="contact-subject"
+                aria-label="Subject"
                 type="text"
-                required
-                value={form.subject}
-                onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                placeholder="Software engineering opportunity / collaboration"
-                className={`w-full px-3.5 py-2.5 rounded-lg bg-[#0B1220] border text-sm text-[#F5F7FA] placeholder:text-[#A7B0C0]/40 focus:outline-none focus:border-[#55C7E8] ${
-                  errors.subject ? 'border-[#55C7E8]' : 'border-white/10'
-                }`}
+                value={subject}
+                onChange={(e) => {
+                  setSubject(e.target.value);
+                  if (opening) setOpening(false);
+                }}
+                placeholder="Subject (e.g. Software Developer Role)"
+                className="w-full px-4 py-3 rounded-xl bg-[#070B13] border border-white/15 text-sm text-[#F5F7FA] placeholder:text-[#A7B0C0]/55 focus:outline-none focus:border-[#38BDF8] transition-colors"
               />
-              {errors.subject && <p className="text-xs text-[#55C7E8]">{errors.subject}</p>}
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="contact-message" className="block font-mono text-[10px] uppercase tracking-wider text-[#A7B0C0]">
-                Message *
-              </label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                required
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Write your message..."
-                className={`w-full px-3.5 py-2.5 rounded-lg bg-[#0B1220] border text-sm text-[#F5F7FA] placeholder:text-[#A7B0C0]/40 focus:outline-none focus:border-[#55C7E8] resize-y ${
-                  errors.message ? 'border-[#55C7E8]' : 'border-white/10'
-                }`}
-              />
-              {errors.message && <p className="text-xs text-[#55C7E8]">{errors.message}</p>}
-            </div>
+            <textarea
+              id="contact-message"
+              aria-label="Short message"
+              rows={4}
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (opening) setOpening(false);
+              }}
+              placeholder="Short message..."
+              className="w-full px-4 py-3 rounded-xl bg-[#070B13] border border-white/15 text-sm text-[#F5F7FA] placeholder:text-[#A7B0C0]/55 focus:outline-none focus:border-[#38BDF8] resize-y transition-colors"
+            />
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#F5F7FA] text-[#05070D] text-xs font-medium hover:bg-white disabled:opacity-60 transition-colors"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  <Send className="w-3.5 h-3.5" />
-                  Send Message
-                </>
-              )}
-            </button>
+            <div className="flex items-center justify-between gap-4 pt-1">
+              <span
+                role="status"
+                aria-live="polite"
+                className="font-mono text-xs text-[#22D3A0] min-h-[1rem]"
+              >
+                {opening ? 'Opening email client...' : ''}
+              </span>
+
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#22C9A6] text-[#05070D] text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
+              >
+                Send Email →
+              </button>
+            </div>
           </form>
         </div>
       </div>
