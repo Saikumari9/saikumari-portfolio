@@ -59,13 +59,13 @@ def _seed_profile() -> None:
         location='Hyderabad, India',
         email='saikumaripilli10@gmail.com',
         phone='',
-        experience_years='1+ years',
+        experience_years='1.5 years',
         current_company='Cognizant',
         current_role='Software Developer – Google Client Team (Software Engineer)',
         employment_period='July 2025 – Present',
         about_paragraphs=[
             (
-                'I am a Software Engineer with over one year of experience at Cognizant, '
+                'I am a Software Engineer with 1.5 years of experience at Cognizant, '
                 'working with a Google client team. My primary expertise lies in Python backend '
                 'development, Flask, REST APIs and production engineering.'
             ),
@@ -95,7 +95,7 @@ def _seed_profile() -> None:
             'Full-Stack Application Development',
         ],
         stats=[
-            {'value': '1+', 'label': 'Years of Professional Experience', 'accent': 'violet'},
+            {'value': '1.5', 'label': 'Years of Professional Experience', 'accent': 'violet'},
             {'value': '2', 'label': 'Production Backend Projects', 'accent': 'cyan'},
             {'value': 'Python', 'label': 'Backend Specialist', 'accent': 'blue'},
             {'value': 'Google', 'label': 'Client Team Experience', 'accent': 'pink'},

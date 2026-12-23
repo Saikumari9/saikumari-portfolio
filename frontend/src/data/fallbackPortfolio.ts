@@ -18,12 +18,12 @@ export const INITIAL_PORTFOLIO: PortfolioData = {
     location: 'Hyderabad, India',
     email: 'saikumaripilli10@gmail.com',
     phone: '',
-    experience_years: '1+ years',
+    experience_years: '1.5 years',
     current_company: 'Cognizant',
     current_role: 'Software Developer – Google Client Team (Software Engineer)',
     employment_period: 'July 2025 – Present',
     about_paragraphs: [
-      'I am a Software Engineer with over one year of experience at Cognizant, working with a Google client team. My primary expertise lies in Python backend development, Flask, REST APIs and production engineering.',
+      'I am a Software Engineer with 1.5 years of experience at Cognizant, working with a Google client team. My primary expertise lies in Python backend development, Flask, REST APIs and production engineering.',
       'I have worked on production backend systems supporting Chrome extensions, large-scale video recording workflows, web scraping applications and internal API integrations.',
       'My experience includes production debugging, automation pipelines, Google Cloud Platform, backend optimization and collaboration with cross-functional teams.',
       'I am also exploring AI agents, LLM extensions and prompt engineering to build intelligent software solutions.',
@@ -40,7 +40,7 @@ export const INITIAL_PORTFOLIO: PortfolioData = {
       'Full-Stack Application Development',
     ],
     stats: [
-      { value: '1+', label: 'Years of Professional Experience', accent: 'violet' },
+      { value: '1.5', label: 'Years of Professional Experience', accent: 'violet' },
       { value: '2', label: 'Production Backend Projects', accent: 'cyan' },
       { value: 'Python', label: 'Backend Specialist', accent: 'blue' },
       { value: 'Google', label: 'Client Team Experience', accent: 'pink' },
