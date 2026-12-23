@@ -55,13 +55,13 @@ def _seed_profile() -> None:
             'Engineering scalable backend systems, intelligent automation '
             'and innovative digital experiences.'
         ),
-        availability_status='Programmer Analyst @ Cognizant • Open to Connect',
+        availability_status='Software Developer @ Cognizant • Open to Connect',
         location='Hyderabad, India',
         email='saikumaripilli10@gmail.com',
         phone='',
         experience_years='1+ years',
         current_company='Cognizant',
-        current_role='Programmer Analyst – Google Client Team (Software Engineer)',
+        current_role='Software Developer – Google Client Team (Software Engineer)',
         employment_period='July 2025 – Present',
         about_paragraphs=[
             (
@@ -172,7 +172,7 @@ def _seed_experiences() -> None:
     experiences = [
         Experience(
             company='Cognizant – Google Client Team',
-            position='Programmer Analyst | Software Engineer',
+            position='Software Developer | Software Engineer',
             duration='July 2025 – Present',
             employment_type='Full-Time',
             location='Hyderabad, India',
@@ -416,9 +416,9 @@ def _seed_projects() -> None:
 def _seed_achievements() -> None:
     items = [
         Achievement(
-            title='Promoted to Programmer Analyst',
+            title='Promoted to Software Developer',
             description=(
-                'Promoted to Programmer Analyst within one year at Cognizant, '
+                'Promoted to Software Developer within one year at Cognizant, '
                 'on 24 July 2026, with a 5-star performance rating.'
             ),
             date_label='24 July 2026',

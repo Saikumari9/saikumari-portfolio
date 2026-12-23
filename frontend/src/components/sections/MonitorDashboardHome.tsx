@@ -43,7 +43,7 @@ export function MonitorDashboardHome({
   inMonitor,
   onNavigate,
 }: MonitorDashboardHomeProps) {
-  const photoSrc = profile.profile_image_url || `${import.meta.env.BASE_URL}saikumari-photo.png`;
+  const photoSrc = profile.profile_image_url || `${import.meta.env.BASE_URL}saikumari-photo-full.png`;
 
   return (
     <section
@@ -172,27 +172,21 @@ export function MonitorDashboardHome({
           </div>
         </motion.div>
 
-        {/* RIGHT COLUMN — Pure cutout photograph floating directly on the dark screen (no box, no border, no background) */}
+        {/* RIGHT COLUMN — Full-body HD cutout photograph floating directly on the dark screen (no box, no border, no background) */}
         <motion.div
           initial={{ opacity: 1, scale: 0.985 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, ease: 'easeOut' }}
-          className="relative flex justify-center lg:justify-end"
+          className="relative flex justify-center lg:justify-center"
         >
           <img
             src={photoSrc}
             alt={profile.full_name}
-            className={`object-cover object-top select-none ${
+            className={`object-contain object-bottom select-none ${
               inMonitor
-                ? 'w-[275px] xl:w-[325px] h-[400px] xl:h-[465px]'
-                : 'w-[275px] sm:w-[325px] h-[400px] sm:h-[465px]'
+                ? 'h-[415px] xl:h-[485px] w-auto max-w-full'
+                : 'h-[440px] sm:h-[520px] w-auto max-w-full'
             }`}
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
-              maskImage:
-                'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
-            }}
           />
         </motion.div>
       </div>

@@ -14,13 +14,13 @@ export const INITIAL_PORTFOLIO: PortfolioData = {
     hero_headline: 'SOFTWARE ENGINEER | PYTHON BACKEND DEVELOPER',
     hero_subtitle:
       'Engineering scalable backend systems, intelligent automation and innovative digital experiences.',
-    availability_status: 'Programmer Analyst @ Cognizant • Open to Connect',
+    availability_status: 'Software Developer @ Cognizant • Open to Connect',
     location: 'Hyderabad, India',
     email: 'saikumaripilli10@gmail.com',
     phone: '',
     experience_years: '1+ years',
     current_company: 'Cognizant',
-    current_role: 'Programmer Analyst – Google Client Team (Software Engineer)',
+    current_role: 'Software Developer – Google Client Team (Software Engineer)',
     employment_period: 'July 2025 – Present',
     about_paragraphs: [
       'I am a Software Engineer with over one year of experience at Cognizant, working with a Google client team. My primary expertise lies in Python backend development, Flask, REST APIs and production engineering.',
@@ -234,7 +234,7 @@ export const INITIAL_PORTFOLIO: PortfolioData = {
     {
       id: 1,
       company: 'Cognizant – Google Client Team',
-      position: 'Programmer Analyst | Software Engineer',
+      position: 'Software Developer | Software Engineer',
       duration: 'July 2025 – Present',
       employment_type: 'Full-Time',
       location: 'Hyderabad, India',
@@ -305,9 +305,9 @@ export const INITIAL_PORTFOLIO: PortfolioData = {
   achievements: [
     {
       id: 1,
-      title: 'Promoted to Programmer Analyst',
+      title: 'Promoted to Software Developer',
       description:
-        'Promoted to Programmer Analyst within one year at Cognizant, on 24 July 2026, with a 5-star performance rating.',
+        'Promoted to Software Developer within one year at Cognizant, on 24 July 2026, with a 5-star performance rating.',
       date_label: '24 July 2026',
       badge_label: '5-Star Rating',
       icon_key: 'trophy',
