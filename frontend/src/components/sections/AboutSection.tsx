@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
+import { Briefcase, MapPin } from 'lucide-react';
 import { PortfolioProfile } from '../../types/portfolio';
 import { SectionHeader } from '../common/SectionHeader';
 
@@ -8,8 +8,6 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ profile }: AboutSectionProps) {
-  const photoSrc = profile.profile_image_url || `${import.meta.env.BASE_URL}saikumari-photo.png`;
-
   return (
     <section
       id="about"
@@ -23,33 +21,31 @@ export function AboutSection({ profile }: AboutSectionProps) {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Pure cutout portrait (no frame or box background) */}
+          {/* Minimal Profile Summary (photo removed so only Hero displays a single portrait) */}
           <motion.div
             initial={{ opacity: 1, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-4 flex flex-col items-center lg:items-start gap-4"
+            className="lg:col-span-4 rounded-2xl bg-[#05070D] border border-white/10 p-6 space-y-4"
           >
-            <img
-              src={photoSrc}
-              alt={profile.full_name}
-              className="w-[240px] sm:w-[275px] h-[340px] sm:h-[385px] object-cover object-top select-none"
-              style={{
-                WebkitMaskImage:
-                  'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
-                maskImage:
-                  'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
-              }}
-            />
-            <div className="space-y-1 text-center lg:text-left">
-              <h3 className="font-heading text-lg font-medium text-[#F5F7FA]">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#55C7E8]">
+                Profile
+              </p>
+              <h3 className="font-heading text-xl font-medium text-[#F5F7FA]">
                 {profile.full_name}
               </h3>
-              <p className="text-xs text-[#55C7E8]">{profile.current_role}</p>
-              <p className="inline-flex items-center gap-1.5 text-xs text-[#A7B0C0] pt-0.5">
-                <MapPin className="w-3.5 h-3.5 text-[#55C7E8]" />
-                {profile.location} • {profile.employment_period}
+              <p className="text-xs leading-relaxed text-[#55C7E8]">{profile.current_role}</p>
+            </div>
+            <div className="pt-4 border-t border-white/10 space-y-2.5 text-xs text-[#A7B0C0]">
+              <p className="flex items-center gap-2">
+                <Briefcase className="w-3.5 h-3.5 text-[#55C7E8] shrink-0" />
+                <span>{profile.current_company} • {profile.employment_period}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-[#55C7E8] shrink-0" />
+                <span>{profile.location}</span>
               </p>
             </div>
           </motion.div>
