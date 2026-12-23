@@ -58,7 +58,7 @@ def _seed_profile() -> None:
         availability_status='Programmer Analyst @ Cognizant • Open to Connect',
         location='Hyderabad, India',
         email='saikumaripilli10@gmail.com',
-        phone='+91 8688499952',
+        phone='',
         experience_years='1+ years',
         current_company='Cognizant',
         current_role='Programmer Analyst – Google Client Team (Software Engineer)',

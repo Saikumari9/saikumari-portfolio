@@ -1,4 +1,4 @@
-import { Code2, Mail, Phone } from 'lucide-react';
+import { Code2, Mail } from 'lucide-react';
 import { PortfolioProfile } from '../../types/portfolio';
 
 interface FooterProps {
@@ -17,9 +17,6 @@ export function Footer({ profile }: FooterProps) {
         <div className="flex items-center gap-4">
           <a href={`mailto:${profile.email}`} className="hover:text-[#55C7E8]" aria-label="Email">
             <Mail className="w-3.5 h-3.5" />
-          </a>
-          <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} className="hover:text-[#55C7E8]" aria-label="Phone">
-            <Phone className="w-3.5 h-3.5" />
           </a>
           <span className="text-[#A7B0C0]/50">© {new Date().getFullYear()}</span>
         </div>

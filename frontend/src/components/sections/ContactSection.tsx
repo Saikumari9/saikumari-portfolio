@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Send } from 'lucide-react';
 import { ApiError, api } from '../../services/api';
 import { PortfolioProfile } from '../../types/portfolio';
 import { SectionHeader } from '../common/SectionHeader';
@@ -102,19 +102,6 @@ export function ContactSection({
                   Email
                 </p>
                 <p className="text-sm text-[#F5F7FA] truncate">{profile.email}</p>
-              </div>
-            </a>
-
-            <a
-              href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-              className="flex items-center gap-4 p-4 rounded-xl bg-[#05070D] border border-white/10 hover:border-[#55C7E8]/45 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-[#55C7E8] shrink-0" />
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#A7B0C0]">
-                  Phone
-                </p>
-                <p className="text-sm text-[#F5F7FA]">{profile.phone}</p>
               </div>
             </a>
 
