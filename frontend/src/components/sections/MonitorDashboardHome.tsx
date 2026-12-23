@@ -29,7 +29,7 @@ const TECH_STRIP = [
 ];
 
 const HERO_STATS = [
-  { value: '1.5', label: 'Years\nExperience' },
+  { value: '1.5+', label: 'Years\nExperience' },
   { value: '4+', label: 'Projects' },
   { value: 'Backend & AI', label: 'Technologies' },
   { value: '9.3', label: 'CGPA' },
