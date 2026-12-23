@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #05070D;
+  --bg-secondary: #0B1220;
+  --text-primary: #F5F7FA;
+  --text-secondary: #A7B0C0;
+  --accent-cyan: #55C7E8;
+  --accent-blue: #4779B8;
+  --ambient-purple: #4C326F;
+  --border-subtle: rgba(255, 255, 255, 0.10);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Hide horizontal scrollbar on compact monitor nav */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle refined scrollbar inside the 3D monitor screen */
+.monitor-screen-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(85, 199, 232, 0.35) rgba(5, 7, 13, 0.5);
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.monitor-screen-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.monitor-screen-scroll::-webkit-scrollbar-track {
+  background: #05070D;
+}
+
+.monitor-screen-scroll::-webkit-scrollbar-thumb {
+  background: rgba(167, 176, 192, 0.28);
+  border-radius: 9999px;
+}
+
+.monitor-screen-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(85, 199, 232, 0.55);
+}
+
+/* Balanced vertical rhythm for sections inside the 16:9 monitor */
+.monitor-sections > section {
+  padding-top: 3.5rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+/* Global scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 176, 192, 0.25);
+  border-radius: 9999px;
+}
+
+/* Clean minimal dark navy surface (NO cyberpunk glow!) */
+.glass-panel {
+  background: rgba(11, 18, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.glass-panel-strong {
+  background: rgba(11, 18, 32, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Refined executive card matching reference aesthetic */
+.neon-card {
+  background: #0B1220;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.neon-card:hover {
+  border-color: rgba(85, 199, 232, 0.38);
+  background: #0D1627;
+}
+
+/* Minimal crisp accents */
+.gradient-text {
+  color: #F5F7FA;
+}
+
+.gradient-text-brand {
+  color: #55C7E8;
+}
+
+/* Subtle decorative soft navy curves on the hero background matching reference screenshot */
+.ref-hero-curves {
+  background:
+    radial-gradient(ellipse 46% 62% at 32% 52%, rgba(71, 121, 184, 0.10) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 54% at 76% 48%, rgba(85, 199, 232, 0.06) 0%, transparent 70%),
+    #05070D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
